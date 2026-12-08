@@ -1,9 +1,16 @@
 name: Update profile content
 
 on:
+  # Started by the portfolio's publish-site function after each Publish, or by hand.
   workflow_dispatch:
+    inputs:
+      wait_for_deploy:
+        description: Wait for the new Netlify deploy before reading the feed
+        type: boolean
+        default: false
+  # Daily fallback, mainly for new releases in other repositories.
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 1 * * *'
 
 permissions:
   contents: write
@@ -15,6 +22,21 @@ jobs:
     steps:
       - name: Check out profile repository
         uses: actions/checkout@v4
+
+      - name: Wait for the Netlify deploy
+        if: ${{ inputs.wait_for_deploy }}
+        run: |
+          # The feed changes once the new deploy is live; stop waiting after about 8 minutes.
+          before=$(curl -fsS https://kunyaolin.com/rss.xml | sha256sum)
+          for i in $(seq 1 16); do
+            sleep 30
+            now=$(curl -fsS https://kunyaolin.com/rss.xml | sha256sum || true)
+            if [ -n "$now" ] && [ "$now" != "$before" ]; then
+              echo "Feed changed after $((i * 30))s."
+              exit 0
+            fi
+          done
+          echo "Feed did not change; continuing."
 
       - name: Update blog posts and recent releases
         uses: actions/github-script@v7
