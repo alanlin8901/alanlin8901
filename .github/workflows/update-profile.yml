@@ -64,7 +64,7 @@ jobs:
                   const link = field('link')
                   const pubDate = field('pubDate')
                   const date = pubDate
-                    ? new Date(pubDate).toISOString().slice(0, 10)
+                    ? new Date(pubDate).toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' })
                     : ''
                   return `- [${title}](${link})${date ? ` — ${date}` : ''}`
                 })
