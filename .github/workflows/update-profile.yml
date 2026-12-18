@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+env:
+  # Netlify's own address: kunyaolin.com sits behind Cloudflare, which answers GitHub's servers with 403.
+  FEED_URL: https://kunyao-portfolio.netlify.app/rss.xml
+
 jobs:
   update-profile:
     runs-on: ubuntu-latest
@@ -27,10 +31,10 @@ jobs:
         if: ${{ inputs.wait_for_deploy }}
         run: |
           # The feed changes once the new deploy is live; stop waiting after about 8 minutes.
-          before=$(curl -fsS https://kunyaolin.com/rss.xml | sha256sum)
+          before=$(curl -fsS "$FEED_URL" | sha256sum)
           for i in $(seq 1 16); do
             sleep 30
-            now=$(curl -fsS https://kunyaolin.com/rss.xml | sha256sum || true)
+            now=$(curl -fsS "$FEED_URL" | sha256sum || true)
             if [ -n "$now" ] && [ "$now" != "$before" ]; then
               echo "Feed changed after $((i * 30))s."
               exit 0
@@ -70,7 +74,7 @@ jobs:
 
             // Latest blog posts from the portfolio RSS feed.
             try {
-              const rssResponse = await fetch('https://kunyaolin.com/rss.xml')
+              const rssResponse = await fetch(process.env.FEED_URL)
               if (!rssResponse.ok) throw new Error(`RSS returned ${rssResponse.status}`)
               const rss = await rssResponse.text()
               const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)]
@@ -99,7 +103,7 @@ jobs:
                 )
               }
             } catch (error) {
-              core.warning(`Blog update skipped: ${error.message}`)
+              core.setFailed(`Blog update failed: ${error.message}`)
             }
 
             fs.writeFileSync(readmePath, readme)
