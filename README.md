@@ -25,7 +25,11 @@ Before that, during my B.S. in Electrical Engineering at National Taipei Univers
 ## Latest from my blog
 
 <!-- BLOG-POST-LIST:START -->
-- [How Wernicke’s Area Helps Us Speak](https://kunyaolin.com/blog/posts/2026-11-27-wernickes-area-and-speech/) — 2026-11-27
+- [A tiny test set for a very confident explanation](https://kunyaolin.com/blog/posts/2026-12-15-striped-background/) — 2026-12-15
+- [The door knocker that briefly becomes a face](https://kunyaolin.com/blog/posts/2026-12-13-christmas-door/) — 2026-12-13
+- [Your friend is back in the game. What did they miss?](https://kunyaolin.com/blog/posts/2026-12-10-friend-rejoined/) — 2026-12-10
+- [What did the network see in that picture?](https://kunyaolin.com/blog/posts/2026-12-07-feature-portrait/) — 2026-12-07
+- [The smallest edit on the page](https://kunyaolin.com/blog/posts/2026-12-03-smallest-edit/) — 2026-12-03
 <!-- BLOG-POST-LIST:END -->
 
 <p align="right"><a href="https://kunyaolin.com/blog">More posts →</a></p>
